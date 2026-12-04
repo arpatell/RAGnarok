@@ -5,8 +5,6 @@
 
 **Try it at: [ragnarok-reader.vercel.app](https://ragnarok-reader.vercel.app)**
 
-[![RAGnarok: manga & anime discovery](apps/frontend/public/social-preview.png)](https://ragnarok-reader.vercel.app)
-
 RAGnarok Reader is an AI-powered manga and anime discovery app with a universal manga/manhwa reader. It is built for searches that are hard to express as exact titles: plot fragments, character names, abilities, settings, rivalries, or vague memories.
 
 Instead of relying on static keyword matching, RAGnarok combines hybrid retrieval, character-aware metadata, and LLM reranking to reason over likely matches before presenting a clean result list and a reader-first experience.
