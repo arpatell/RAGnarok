@@ -162,7 +162,9 @@ or VM configuration are required.
 
 **RAG Golden** is manual-only and is not a deployment prerequisite. Commit without
 `[skip ci]` when you want automatic deployment; that marker skips GitHub's push
-workflows. **Deploy VM** can still be run manually, with an optional ref.
+workflows, including CI. To run CI on `main` without deploying, put `[skip deploy]`
+in the commit message (or the PR title when merging). **Deploy VM** can still be
+run manually, with an optional ref.
 
 ## Repository Layout
 

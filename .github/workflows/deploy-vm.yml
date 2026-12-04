@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   preflight:
+    # Put "[skip deploy]" in a commit (or PR title, for merges) to run CI without deploying.
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip deploy]')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
