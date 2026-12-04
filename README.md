@@ -1,5 +1,12 @@
 # RAGnarok Reader
 
+[![CI](https://github.com/arpatell/RAGnarok/actions/workflows/ci.yml/badge.svg)](https://github.com/arpatell/RAGnarok/actions/workflows/ci.yml)
+[![License: PolyForm Strict 1.0.0](https://img.shields.io/badge/license-PolyForm%20Strict%201.0.0-blue)](LICENSE)
+
+**Try it at: [ragnarok-reader.vercel.app](https://ragnarok-reader.vercel.app)**
+
+[![RAGnarok: manga & anime discovery](apps/frontend/public/social-preview.png)](https://ragnarok-reader.vercel.app)
+
 RAGnarok Reader is an AI-powered manga and anime discovery app with a universal manga/manhwa reader. It is built for searches that are hard to express as exact titles: plot fragments, character names, abilities, settings, rivalries, or vague memories.
 
 Instead of relying on static keyword matching, RAGnarok combines hybrid retrieval, character-aware metadata, and LLM reranking to reason over likely matches before presenting a clean result list and a reader-first experience.
@@ -14,7 +21,7 @@ RAGnarok is designed around two connected user flows:
 Search examples the system is designed to handle:
 
 - `guy finds notebook that can kill people` -> Death Note
-- `satoru gojo` -> Jujustu Kaisen
+- `satoru gojo` -> Jujutsu Kaisen
 - `maid sama` -> Kaichou wa Maid-sama!
 - `satoko kirigaya` -> Firefly Wedding
 - `girl can hear ghosts` -> Phantom Whispers
@@ -130,6 +137,21 @@ Data sources:
 - Pinecone for hybrid vector retrieval.
 - Public manga chapter pages for reader panel extraction.
 
+## Testing
+
+Every push and pull request runs **CI** (`.github/workflows/ci.yml`): backend and
+frontend typechecks, backend and frontend unit tests, a production frontend build
+with SEO output checks, offline RAG contract tests, and VM lifecycle script tests.
+
+Run the same checks locally:
+
+```sh
+npm ci
+npm run typecheck
+npm test            # backend + frontend unit tests
+npm run test:rag    # offline RAG contracts and lifecycle scripts (Python)
+```
+
 ## VM Deployment
 
 Pushes to `main` automatically run **Deploy VM**. Its offline regression checks
@@ -151,5 +173,9 @@ workflows. **Deploy VM** can still be run manually, with an optional ref.
 - `packages` is reserved for shared workspace packages.
 
 Generated ingestion files, local caches, virtual environments, logs, and build outputs are intentionally ignored.
-Hi
-ight we good
+
+## License
+
+RAGnarok Reader is released under the [PolyForm Strict License 1.0.0](LICENSE).
+You may use it for noncommercial purposes, but you may not distribute it or make
+changes or new works based on it.

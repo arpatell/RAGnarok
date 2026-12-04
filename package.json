@@ -2,6 +2,7 @@
   "name": "panelflow",
   "version": "1.0.0",
   "private": true,
+  "license": "PolyForm-Strict-1.0.0",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -13,7 +14,12 @@
     "dev:rag": "node scripts/dev-rag.mjs",
     "build": "npm run build --workspace @panelflow/backend && npm run build --workspace @panelflow/frontend",
     "typecheck": "npm run typecheck --workspace @panelflow/backend && npm run typecheck --workspace @panelflow/frontend",
-    "bench": "node scripts/bench/run-load.mjs"
+    "bench": "node scripts/bench/run-load.mjs",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "node --import tsx --test apps/backend/src/services/*.test.ts apps/backend/src/adapters/*.test.ts",
+    "test:frontend": "node --import tsx --test apps/frontend/tests/mediaLabels.test.ts apps/frontend/tests/seo.test.mjs",
+    "test:frontend:build": "npm run build --workspace @panelflow/frontend && node --test apps/frontend/tests/seo-build.test.mjs",
+    "test:rag": "python -m unittest rag.eval.test_search_contracts rag.eval.test_character_and_groq rag.eval.test_full_enrichment rag.eval.test_bulk_enrichment rag.eval.test_service_readiness rag.eval.test_first_request && python -m unittest discover -s scripts/gcp/tests"
   },
   "devDependencies": {
     "autocannon": "^7.15.0",

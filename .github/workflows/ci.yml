@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: TypeScript (typecheck, tests, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build backend
+        run: npm run build --workspace @panelflow/backend
+
+      - name: Build frontend and check SEO output
+        run: npm run test:frontend:build
+
+  python:
+    name: Python (RAG contracts, lifecycle scripts)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RAG_LLM_RERANK_ENABLED: "0"
+      RAG_TITLE_JIKAN_FALLBACK: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: rag/requirements.txt
+
+      - run: python -m pip install -r rag/requirements.txt
+
+      - name: Offline RAG contracts and lifecycle scripts
+        run: npm run test:rag
